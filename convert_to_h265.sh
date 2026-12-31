@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Re-encode a video to H.265 (HEVC). Writes <name>_h265.<ext> next to the input,
-# replacing an earlier one, and leaves the input untouched.
+# Re-encode a video to H.265 (HEVC). Writes <name>_h265.<ext> next to the input
+# (.mp4 for a .webm input), replacing an earlier one, and leaves the input
+# untouched.
 #   usage: convert_to_h265.sh <video>
 set -euo pipefail
 
@@ -25,6 +26,10 @@ case $base in
 esac
 name=${base%.*}
 ext=${base##*.}
+# WebM cannot hold HEVC, so those inputs are written as mp4.
+case $ext in
+  webm|WEBM) ext=mp4 ;;
+esac
 out="$(dirname "$in")/${name}_h265.$ext"
 
 # Only mp4/mov containers understand faststart and the hvc1 tag. hvc1 is what
