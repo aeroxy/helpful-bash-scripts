@@ -50,7 +50,7 @@ esac
 
 # The video is re-encoded because copying it could only cut at a keyframe.
 # The audio is copied, so it ends within one audio frame (~23 ms) of the cut.
-ffmpeg -hide_banner -v error -y -i "$in" \
+smear -hide_banner -v error -y -i "$in" \
   -map 0:v:0 -map '0:a?' \
   -frames:v "$keep" -t "$duration" \
   -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p \

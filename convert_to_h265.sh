@@ -37,7 +37,7 @@ esac
 
 # The pixel format is left alone, so a 10-bit source stays 10-bit. The audio is
 # copied rather than re-encoded, so it is bit-identical to the input.
-ffmpeg -hide_banner -v error -stats -y -i "$in" \
+smear -hide_banner -v error -stats -y -i "$in" \
   -map 0:v:0 -map '0:a?' \
   -c:v libx265 -preset "$PRESET" -crf "$CRF" \
   -c:a copy $container \
